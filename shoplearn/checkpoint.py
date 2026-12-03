@@ -82,7 +82,7 @@ def load(path: str | Path) -> Session:
         raise CheckpointError(f"checkpoint {path} is damaged (checksum does not match)")
     try:
         return _session(payload)
-    except (KeyError, TypeError, ValueError, IndexError) as exc:
+    except (KeyError, TypeError, ValueError, IndexError, OverflowError, AttributeError) as exc:
         raise CheckpointError(f"checkpoint {path} is damaged ({exc})") from None
 
 
@@ -135,6 +135,8 @@ def _session(payload: dict[str, Any]) -> Session:
     visits = np.array(payload["visits"], dtype=float)
     if visits.shape != mask.shape or (visits < 0).any() or (visits[~mask] != 0).any():
         raise ValueError("visits must be non-negative counts on legal orders")
+    if visits.sum() != days:
+        raise ValueError(f"visits add up to {visits.sum():g} days, but days_trained is {days}")
 
     env = InventoryEnv(settings.params)
     env.set_state(payload["env"])  # raises ValueError on nonsense
