@@ -78,9 +78,7 @@ agent.
   module and added type hints.
 - Claude wrote, with me reviewing: `shoplearn/training.py`, `shoplearn/checkpoint.py`,
   `shoplearn/cli.py`, `shoplearn/__main__.py`, all files in `tests/`, `.github/workflows/tests.yml`,
-  `requirements.txt`, `pyproject.toml`, the additions to `.gitignore`, and first drafts of
-  `README.md` and this file.
-- Claude also helped me set up PyCharm and the Python interpreter.
+  `requirements.txt`, `pyproject.toml`, the additions to `.gitignore`.
 - `lab08_core.py` is the supplied file, unchanged.
 
 Every number in `README.md` and in this file was printed by my program on my machine. I have read
