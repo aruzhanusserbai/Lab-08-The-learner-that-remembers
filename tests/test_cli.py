@@ -218,3 +218,12 @@ def test_bad_checkpoint_for_evaluate_and_resume(tmp_path, kind):
     out = tmp_path / "out.ckpt"
     assert_clean_failure(run("train", "--fee", "0", "--days", "5", "--seed", "0",
                              "--resume", str(path), "--out", str(out)), out)
+
+
+def test_known_table_does_not_change(tmp_path):
+    """Regression guard: this hash was printed by the program for this command on the first
+    working version. Any change in the learners, the loop or the numpy pin that alters the table
+    fails here, on every operating system CI runs on."""
+    ckpt = train(tmp_path, "known.ckpt", "--fee", "200", "--days", "3000", "--seed", "0")
+    assert evaluate(ckpt)["q_sha256"] == (
+        "4f2ac755e264f344c307850fb76e1e3117f0dba68d107bd7dea6d772be812180")
